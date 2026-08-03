@@ -1,0 +1,163 @@
+AETHERFALL: LEGENDS OF ELDORIA
+Detailed Handoff Summary
+Document Type: Technical & Creative Handoff Document
+Prepared For: Future Developers, Artists, and Producers
+Date: August 2026
+
+1. Purpose of This Document
+This document serves as a complete knowledge transfer for anyone who will continue development on Aetherfall: Legends of Eldoria. It covers the current state of the project, architectural decisions, system interactions, known limitations, and recommended next steps.
+
+The goal is to allow any new developer to understand not just what was built, but why it was built that way and how everything connects.
+
+2. Project Philosophy & Constraints
+Core Philosophy:
+
+“Easy to Learn, Hard to Master”
+Lore-driven gameplay
+Modular and scalable architecture
+Strong emphasis on 2D UI systems
+Development Constraints:
+
+Focus was placed on 2D UI and systems rather than 3D assets or VFX.
+All 3D models, animations, and visual effects were intentionally left as placeholders.
+Systems were designed to be data-driven wherever possible.
+All unique features were integrated through a central layer to avoid spaghetti code.
+3. High-Level Architecture
+The project follows a layered architecture:
+
+Layer 1: Core Systems
+DataManager
+AbilityData
+ResourceManager
+CombatState
+CombatManager
+Layer 2: Enhancement Layer
+CombatEnhancementManager — The central hub that routes all unique combat features (Combo, Crit, Corruption, Echo, Surge, etc.)
+Layer 3: Unique Feature Systems
+AetherfallSurgeManager
+FracturedEchoManager
+AetherCorruptionManager
+ResonanceChainManager
+MemoryBladeManager
+FactionAlignmentManager
+Layer 4: UI Layer
+All UI systems were built as separate, reusable components stored in dedicated folders (TalentUI/, CombatUI/, InventoryUI/, etc.).
+
+Layer 5: Data & Configuration
+TalentData
+AbilityData
+QuestData
+ItemData
+MountData
+This structure ensures that changes to one system have minimal impact on others.
+
+4. Combat System – Detailed Breakdown
+Core Flow:
+
+Player presses ability key → AbilityController
+Request sent to server → CombatManager.ActivateAbility()
+CombatEnhancementManager.ModifyDamage() applies all multipliers
+Final damage calculated and applied
+Unique systems (Corruption, Echo, Combo, etc.) are updated
+Important Integration Points:
+
+All unique features are called from CombatEnhancementManager
+Damage calculation happens in one controlled location
+Ability usage is tracked centrally for Memory Blade, Echo, and Corruption
+Known Limitations:
+
+Echoes currently print to console instead of executing abilities (needs VFX and execution logic)
+Surge system lacks zone detection
+Ultimate abilities have no execution method yet
+5. UI Systems – Structure & Philosophy
+All UI was built with these principles:
+
+Modular Components: Each UI element lives in its own file
+Placeholder Comments: Every icon/image has a TODO comment
+Reusability: Components like TalentButton, AbilitySlot, and QuestObjective can be reused
+No Hardcoded Values: Most values are passed in or come from data modules
+Current UI Systems:
+
+Combat UI (fully featured)
+Main HUD
+Quest Tracker (with tabs and details)
+Inventory UI (with tooltips and filters)
+Talent Tree UI (with respec and tooltips)
+Party UI (with kick functionality)
+Settings Menu (with sliders and toggles)
+6. Unique Feature Status
+Feature	Implementation Level	Notes
+Aetherfall Surge	Medium	Manager exists, needs zone system and VFX
+Fractured Echo	Medium	Creates echoes but does not yet replay abilities
+Aether Corruption	High	Fully integrated with backlash logic
+Resonance Chain	Low	Data structure exists, needs detection logic
+Memory Blade	Medium	Tracks abilities, needs Memory Strike execution
+Faction Alignment	Low	Basic logic exists, needs zone tracking
+7. Known Issues & Technical Debt
+High Priority:
+
+Several unique features are only partially wired
+No real player data persistence yet (DataStores)
+Talent selection does not persist across sessions
+Medium Priority:
+
+Many systems still use placeholder values
+No animation or VFX integration
+Resource bars are not yet dynamically switched based on player class
+Low Priority:
+
+Polish and visual feedback can be improved
+Some UI elements could use better spacing and alignment
+8. Recommended Next Steps (Priority Order)
+Phase 1 – Foundation Completion
+
+Connect FracturedEchoManager to actually execute abilities
+Implement zone detection for AetherfallSurgeManager
+Add server-side data persistence (DataStores)
+Connect Talent selection to actual gameplay effects
+Phase 2 – Polish & Expansion
+5. Create proper ability icons and item icons (2D assets)
+6. Implement Resonance Chain detection
+7. Add Memory Strike execution
+8. Build Faction Alignment zone system
+
+Phase 3 – Content & Systems
+9. Add more classes and talent paths
+10. Implement Mount system
+11. Create Dungeon and Raid systems
+12. Add PvP Arena system
+
+9. File Structure Overview
+text
+
+/src
+├── Server/
+│   └── AetherfallServer/          (All server scripts)
+├── Client/
+│   ├── CombatUI/                  (Modular combat components)
+│   ├── HUD/                       (Main HUD + Quest Tracker)
+│   ├── InventoryUI/               (Inventory components)
+│   ├── TalentUI/                  (Talent Tree components)
+│   ├── PartyUI/                   (Party components)
+│   ├── SettingsUI/                (Settings components)
+│   └── ...
+└── Shared/
+    └── Modules/                   (All shared systems and data)
+10. Placeholder Strategy
+Throughout the project, the following placeholder strategy was used:
+
+Icons/Images: Used generic Roblox asset IDs with clear TODO comments
+3D Models: Not created — systems expect model references
+VFX: Not implemented — systems print messages or use basic effects
+Animations: Placeholders exist in AnimationManager
+This approach allows artists and VFX artists to replace placeholders without breaking logic.
+
+11. Final Notes for Future Developers
+The project was intentionally kept data-driven wherever possible.
+Most systems were designed to be expanded rather than rewritten.
+The CombatEnhancementManager is the single most important file for understanding how unique features interact with combat.
+All UI components are designed to be reused across multiple screens.
+12. Contact & Ownership
+This document was created to ensure continuity of development. Any questions regarding architecture decisions, system interactions, or future direction should be directed to the original development team.
+
+End of Handoff Summary
